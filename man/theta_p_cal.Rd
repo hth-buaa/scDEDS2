@@ -8,7 +8,7 @@ theta_p_cal(
   data = train_data,
   best_params = best_params,
   params_names = params_names,
-  tao = tao,
+  tau = tau,
   Tslot_K = Tslot_K
 )
 }
@@ -19,7 +19,7 @@ theta_p_cal(
 
 \item{params_names}{See in ?f_train_cal.}
 
-\item{tao}{See in ?f_train_cal.}
+\item{tau}{See in ?f_train_cal.}
 
 \item{Tslot_K}{See in ?f_train_cal.}
 }
@@ -60,7 +60,7 @@ print(theta_p_cal(
   data = train_data,
   best_params = best_params,
   params_names = params_names,
-  tao = tao,
+  tau = tau,
   Tslot_K = Tslot_K
 ))
 }

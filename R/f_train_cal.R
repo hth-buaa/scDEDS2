@@ -8,7 +8,7 @@
 #' @param params Vector. A flattened vector containing all model parameters for a specific branch, with parameter names defined before.
 #' @param params_names Character vector. Names corresponding to each element in the params vector, used to assign parameters within the function.
 #' @param train_data Data frame. Training dataset containing only one regulatory pair (TF-TG) with columns for theta_i(regulatory strength) and time-series values for TFE, TGA, and TGE features.
-#' @param tao See in ?R_cal.
+#' @param tau See in ?R_cal.
 #' @param Tslot_K Numeric vector. Psudotime intervals between consecutive measurements, used in the TGE dynamics calculation.
 #'
 #' @returns
@@ -43,19 +43,22 @@
 #'
 #' @examples
 #' \dontrun{
-#' # The settings for parameters are inside the function scDEDS::f_train_cal_gr, scDEDS::gradient_ascent_train, or scDEDS::gradient_ascent_train model_train.
+#' # The settings for parameters are inside these three functions:
+#' # scDEDS::f_train_cal_gr,
+#' # scDEDS::gradient_ascent_train,
+#' # or scDEDS::gradient_ascent_train model_train.
 #' f0 = f_train_cal(
 #'   params,
 #'   params_names = params_names,
 #'   train_data = train_data,
-#'   tao = tao,
+#'   tau = tau,
 #'   Tslot_K = Tslot_K
 #' )
 #' }
 f_train_cal = function (params,
                         params_names = params_names,
                         train_data = train_data,
-                        tao = tao,
+                        tau = tau,
                         Tslot_K = Tslot_K)
 {
   base::names(params) = params_names
@@ -66,7 +69,7 @@ f_train_cal = function (params,
   seqLength =base::seq_len(Length - 1)
   R = base::as.numeric(scDEDS::R_cal(
     theta_TF_TG = base::as.numeric(train_data[, "theta_i"]),
-    tao = tao,
+    tau = tau,
     r1 = 200,
     r2 = (params["r.r2_TG"] + params["r.r2_TF"])/2,
     r3 = 1,

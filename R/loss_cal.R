@@ -10,7 +10,7 @@
 #' Typically choose one from three options: training set data, validation set data, or test set data.
 #' @param params See in ?f_train_cal.
 #' @param params_names See in ?f_train_cal.
-#' @param tao See in ?f_train_cal.
+#' @param tau See in ?f_train_cal.
 #' @param Tslot_K See in ?f_train_cal.
 #'
 #' @returns
@@ -49,7 +49,7 @@
 #'   data = train_data,
 #'   params = result_gradient$parameters,
 #'   params_names = params_names,
-#'   tao = tao,
+#'   tau = tau,
 #'   Tslot_K = Tslot_K
 #' ))
 #' }
@@ -57,7 +57,7 @@ loss_cal = function (
     data = train_data,
     params = result_gradient$parameters,
     params_names = params_names,
-    tao = tao,
+    tau = tau,
     Tslot_K = Tslot_K
 )
 {
@@ -69,7 +69,7 @@ loss_cal = function (
   seqLength = base::seq_len(Length - 1)
   R = scDEDS::R_cal(
     theta_TF_TG = base::as.numeric(data[, "theta_i"]),
-    tao = tao,
+    tau = tau,
     r1 = 200,
     r2 = (params["r.r2_TG"] + params["r.r2_TF"])/2,
     r3 = 1,

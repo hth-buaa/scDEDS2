@@ -18,7 +18,7 @@ gradient_ascent_train(
   monitor = FALSE,
   params_names = params_names,
   train_data = train_data,
-  tao = tao,
+  tau = tau,
   Tslot_K = Tslot_K
 )
 }
@@ -52,7 +52,7 @@ Larger core counts, fewer cell groups, and fewer genes correspond to shorter run
 
 \item{train_data}{See in ?f_train_cal.}
 
-\item{tao}{See in ?f_train_cal.}
+\item{tau}{See in ?f_train_cal.}
 
 \item{Tslot_K}{See in ?f_train_cal.}
 }
@@ -110,7 +110,7 @@ t = base::Sys.time();result_gradient =  gradient_ascent_train(
   monitor = FALSE,
   params_names = params_names,
   train_data = train_data,
-  tao = tao,
+  tau = tau,
   Tslot_K = Tslot_K
 ); base::print(base::Sys.time(); - t)
 }

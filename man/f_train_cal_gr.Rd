@@ -11,7 +11,7 @@ f_train_cal_gr(
   ncores = 1,
   params_names = params_names,
   train_data = train_data,
-  tao = tao,
+  tau = tau,
   Tslot_K = Tslot_K,
   params_upper = params_upper,
   params_lower = params_lower
@@ -33,7 +33,7 @@ Larger core counts, fewer cell groups, and fewer genes correspond to shorter run
 
 \item{train_data}{See in ?f_train_cal.}
 
-\item{tao}{See in ?f_train_cal.}
+\item{tau}{See in ?f_train_cal.}
 
 \item{Tslot_K}{See in ?f_train_cal.}
 
@@ -82,7 +82,7 @@ temp_grad = f_train_cal_gr(
   ncores = ncores,
   params_names = params_names,
   train_data = train_data,
-  tao = tao,
+  tau = tau,
   Tslot_K = Tslot_K,
   params_upper = params_upper,
   params_lower = params_lower

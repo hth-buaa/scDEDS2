@@ -38,10 +38,15 @@ The function performs the following operations:
 }
 \examples{
 \dontrun{
-interest_cell_type_branch_training_set = base::readRDS("./4.1 Build Prediction Model - Select Training Set/interest_cell_type_branch_training_set.rds")
+interest_cell_type_branch_training_set = base::readRDS(
+  "./4.1 Build Prediction Model - Select Training Set/interest_cell_type_branch_training_set.rds"
+)
 interest_cell_type_branch_init_params = set_init_params(
   interest_cell_type_branch_training_set = interest_cell_type_branch_training_set
 )
-base::saveRDS(interest_cell_type_branch_init_params, file = "./4.2 BUild Prediction Model/interest_cell_type_branch_init_params.rds")
+base::saveRDS(
+  interest_cell_type_branch_init_params,
+  file = "./4.2 BUild Prediction Model/interest_cell_type_branch_init_params.rds"
+)
 }
 }

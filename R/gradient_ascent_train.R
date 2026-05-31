@@ -21,7 +21,7 @@
 #' @param monitor Logical. If TRUE, prints monitoring information (iteration number, objective value, and learning rate) at each iteration. Default is FALSE.
 #' @param params_names See in ?f_train_cal.
 #' @param train_data See in ?f_train_cal.
-#' @param tao See in ?f_train_cal.
+#' @param tau See in ?f_train_cal.
 #' @param Tslot_K See in ?f_train_cal.
 #'
 #' @returns
@@ -78,7 +78,7 @@
 #'   monitor = FALSE,
 #'   params_names = params_names,
 #'   train_data = train_data,
-#'   tao = tao,
+#'   tau = tau,
 #'   Tslot_K = Tslot_K
 #' ); base::print(base::Sys.time(); - t)
 #' }
@@ -95,7 +95,7 @@ gradient_ascent_train = function (iterations,
                                   monitor = FALSE,
                                   params_names = params_names,
                                   train_data = train_data,
-                                  tao = tao,
+                                  tau = tau,
                                   Tslot_K = Tslot_K)
 {
   theta = base::as.numeric(init_theta)
@@ -103,7 +103,7 @@ gradient_ascent_train = function (iterations,
     params = theta,
     params_names = params_names,
     train_data = train_data,
-    tao = tao,
+    tau = tau,
     Tslot_K = Tslot_K
   )
   for (i in 1:iterations) {
@@ -114,7 +114,7 @@ gradient_ascent_train = function (iterations,
       ncores = ncores,
       params_names = params_names,
       train_data = train_data,
-      tao = tao,
+      tau = tau,
       Tslot_K = Tslot_K,
       params_upper = params_upper,
       params_lower = params_lower
@@ -130,7 +130,7 @@ gradient_ascent_train = function (iterations,
         params = theta_new,
         params_names = params_names,
         train_data = train_data,
-        tao = tao,
+        tau = tau,
         Tslot_K = Tslot_K
       )
     }, lower = alpha_lower, upper = alpha_upper, method = "Brent")
